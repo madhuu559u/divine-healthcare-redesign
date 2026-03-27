@@ -1,0 +1,7 @@
+CLAUDE.md
+wordpress-content/pages.json
+wordpress-content/posts.json
+wordpress-content/site-info.json
+wordpress-content/media.json
+
+.env

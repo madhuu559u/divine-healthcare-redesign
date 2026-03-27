@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divine Healthcare Services — Design Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafafa;
+      --bg-card: #ffffff;
+      --text: #1a1a2e;
+      --text-secondary: #555;
+      --accent: #0d3d24;
+      --accent-light: #1a5e3a;
+      --gold: #c9a94e;
+      --border: #e8e8e8;
+      --shadow: 0 4px 24px rgba(0,0,0,0.06);
+      --shadow-hover: 0 12px 40px rgba(0,0,0,0.12);
+      --radius: 20px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Preloader */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s, visibility 0.5s;
+    }
+    .preloader.hidden { opacity: 0; visibility: hidden; }
+    .preloader-spinner {
+      width: 48px; height: 48px;
+      border: 3px solid #e8e8e8;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Background decoration */
+    .bg-glow {
+      position: fixed;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-glow-1 { top: -200px; right: -200px; background: var(--accent); }
+    .bg-glow-2 { bottom: -200px; left: -200px; background: var(--gold); }
+
+    /* Header */
+    .hub-header {
+      text-align: center;
+      padding: 60px 24px 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .hub-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .hub-logo img {
+      height: 60px;
+      width: auto;
+    }
+    .hub-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .hub-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 8px;
+      font-weight: 400;
+    }
+    .hub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: #fff;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 16px;
+      letter-spacing: 0.3px;
+    }
+    .hub-badge i { font-size: 11px; }
+
+    /* Section title */
+    .section-intro {
+      text-align: center;
+      padding: 30px 24px 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .section-intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .section-intro p {
+      color: var(--text-secondary);
+      font-size: 16px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Design Cards */
+    .designs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 1280px;
+      margin: 40px auto 60px;
+      padding: 0 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .design-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: cardReveal 0.6s forwards;
+    }
+    .design-card:nth-child(1) { animation-delay: 0.2s; }
+    .design-card:nth-child(2) { animation-delay: 0.4s; }
+    .design-card:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes cardReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .design-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Preview mockup */
+    .card-preview {
+      height: 260px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-preview-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Design 1 Preview - Elegance */
+    .preview-elegance {
+      background: linear-gradient(135deg, #0d3d24 0%, #1a5e3a 50%, #092e1a 100%);
+    }
+    .preview-elegance .mockup-frame {
+      width: 80%;
+      height: 75%;
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      border: 1px solid rgba(201,169,78,0.3);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      position: relative;
+    }
+    .preview-elegance .mockup-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .preview-elegance .mockup-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #c9a94e;
+      opacity: 0.6;
+    }
+    .preview-elegance .mockup-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .preview-elegance .mockup-line {
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(201,169,78,0.25);
+    }
+    .preview-elegance .mockup-line:nth-child(1) { width: 60%; background: rgba(255,255,255,0.2); }
+    .preview-elegance .mockup-line:nth-child(2) { width: 80%; }
+    .preview-elegance .mockup-line:nth-child(3) { width: 45%; }
+    .preview-elegance .mockup-line:nth-child(4) { width: 70%; background: rgba(201,169,78,0.15); }
+    .preview-elegance .mockup-accent {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      border: 2px solid rgba(201,169,78,0.4);
+      border-radius: 50%;
+    }
+
+    /* Design 2 Preview - Vitality */
+    .preview-vitality {
+      background: linear-gradient(135deg, #00b894, #00cec9, #0984e3);
+    }
+    .preview-vitality .mockup-frame {
+      width: 80%;
+      height: 75%;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .preview-vitality .mockup-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      flex: 1;
+    }
+    .preview-vitality .mockup-mini-card {
+      background: rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .preview-vitality .mockup-mini-card .dot {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: rgba(255,107,107,0.5);
+      margin-bottom: 8px;
+    }
+    .preview-vitality .mockup-mini-card .line {
+      height: 5px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.3);
+      margin-bottom: 5px;
+    }
+    .preview-vitality .mockup-mini-card .line:nth-child(2) { width: 70%; }
+    .preview-vitality .mockup-mini-card .line:nth-child(3) { width: 50%; }
+    .preview-vitality .mockup-wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 40px 40px 0 0;
+    }
+
+    /* Design 3 Preview - Serenity */
+    .preview-serenity {
+      background: linear-gradient(135deg, #f4ede8, #e8c4b8, #7c9a82);
+    }
+    .preview-serenity .mockup-frame {
+      width: 75%;
+      height: 70%;
+      background: rgba(255,255,255,0.6);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+    .preview-serenity .mockup-circle {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(124,154,130,0.3);
+      margin-bottom: 14px;
+    }
+    .preview-serenity .mockup-lines {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .preview-serenity .mockup-line {
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(124,154,130,0.2);
+    }
+    .preview-serenity .mockup-line:nth-child(1) { width: 50%; background: rgba(124,154,130,0.35); }
+    .preview-serenity .mockup-line:nth-child(2) { width: 70%; }
+    .preview-serenity .mockup-line:nth-child(3) { width: 40%; }
+    .preview-serenity .blob-1 {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(232,196,184,0.4);
+    }
+    .preview-serenity .blob-2 {
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(124,154,130,0.2);
+    }
+
+    /* Card Content */
+    .card-body {
+      padding: 28px 24px 32px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+    .tag-elegance { background: #f0ebe0; color: #8a7330; }
+    .tag-vitality { background: #e0f7f0; color: #00916e; }
+    .tag-serenity { background: #f4ede8; color: #7c6a5f; }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      line-height: 1.65;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    .card-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .card-feature {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: #f5f5f5;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .card-feature i { font-size: 10px; color: var(--accent); }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      background: var(--text);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+      letter-spacing: 0.2px;
+    }
+    .card-btn:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(13,61,36,0.2);
+    }
+    .card-btn i { transition: transform 0.3s; }
+    .card-btn:hover i { transform: translateX(4px); }
+
+    /* Footer */
+    .hub-footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+    .hub-footer p {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+    .hub-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .hub-footer .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .hub-footer .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .hub-footer .contact-item i {
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .designs-grid { grid-template-columns: 1fr; max-width: 560px; gap: 28px; }
+      .card-preview { height: 220px; }
+    }
+    @media (max-width: 768px) {
+      .hub-header { padding: 40px 20px 16px; }
+      .hub-logo-text { font-size: 22px; }
+      .hub-subtitle { font-size: 15px; }
+      .section-intro h2 { font-size: 26px; }
+      .designs-grid { padding: 0 20px; margin: 30px auto 40px; }
+    }
+    @media (max-width: 480px) {
+      .hub-logo img { height: 44px; }
+      .hub-logo-text { font-size: 19px; }
+      .hub-subtitle { font-size: 14px; }
+      .section-intro h2 { font-size: 22px; }
+      .card-title { font-size: 20px; }
+      .card-preview { height: 180px; }
+      .hub-footer .contact-row { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-spinner"></div>
+  </div>
+
+  <!-- Background Decorations -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Header -->
+  <header class="hub-header">
+    <div class="hub-logo">
+      <img src="wordpress-content/images/logo.png" alt="Divine Healthcare Services" onerror="this.style.display='none'">
+      <span class="hub-logo-text">Divine Healthcare Services</span>
+    </div>
+    <p class="hub-subtitle">Compassionate non-medical in-home care and companionship across Virginia</p>
+    <div class="hub-badge">
+      <i class="fas fa-palette"></i>
+      Website Redesign — 3 Unique Designs
+    </div>
+  </header>
+
+  <!-- Section Intro -->
+  <section class="section-intro">
+    <h2>Choose a Design</h2>
+    <p>Select a design to preview the full Divine Healthcare Services website. Each offers a completely different experience.</p>
+  </section>
+
+  <!-- Design Cards -->
+  <section class="designs-grid">
+
+    <!-- Design 1: Elegance -->
+    <article class="design-card">
+      <div class="card-preview">
+        <div class="card-preview-bg preview-elegance">
+          <div class="mockup-frame">
+            <div class="mockup-bar">
+              <span class="mockup-dot"></span>
+              <span class="mockup-dot"></span>
+              <span class="mockup-dot"></span>
+            </div>
+            <div class="mockup-lines">
+              <div class="mockup-line"></div>
+              <div class="mockup-line"></div>
+              <div class="mockup-line"></div>
+              <div class="mockup-line"></div>
+            </div>
+            <div class="mockup-accent"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-tag tag-elegance">Design 1</span>
+        <h3 class="card-title">Elegance</h3>
+        <p class="card-desc">Premium luxury healthcare design with refined typography, gold accents, editorial layouts, and sophisticated animations. Inspired by Mayo Clinic and One Medical.</p>
+        <div class="card-features">
+          <span class="card-feature"><i class="fas fa-check"></i> Parallax Hero</span>
+          <span class="card-feature"><i class="fas fa-check"></i> Editorial Layout</span>
+          <span class="card-feature"><i class="fas fa-check"></i> Gold Accents</span>
+          <span class="card-feature"><i class="fas fa-check"></i> 5 Themes</span>
+        </div>
+        <a href="design1/index.html" class="card-btn">View Elegance <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </article>
+
+    <!-- Design 2: Vitality -->
+    <article class="design-card">
+      <div class="card-preview">
+        <div class="card-preview-bg preview-vitality">
+          <div class="mockup-frame">
+            <div class="mockup-cards">
+              <div class="mockup-mini-card">
+                <div class="dot"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+              </div>
+              <div class="mockup-mini-card">
+                <div class="dot" style="background:rgba(9,132,227,0.4)"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+              </div>
+              <div class="mockup-mini-card">
+                <div class="dot" style="background:rgba(0,206,201,0.4)"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+              </div>
+              <div class="mockup-mini-card">
+                <div class="dot" style="background:rgba(255,255,255,0.3)"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+              </div>
+            </div>
+            <div class="mockup-wave"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-tag tag-vitality">Design 2</span>
+        <h3 class="card-title">Vitality</h3>
+        <p class="card-desc">Modern and energetic with bold gradients, glassmorphism panels, wave dividers, and playful interactions. Inspired by Carbon Health and Hims/Hers.</p>
+        <div class="card-features">
+          <span class="card-feature"><i class="fas fa-check"></i> Glassmorphism</span>
+          <span class="card-feature"><i class="fas fa-check"></i> Wave Dividers</span>
+          <span class="card-feature"><i class="fas fa-check"></i> Bold Gradients</span>
+          <span class="card-feature"><i class="fas fa-check"></i> 5 Themes</span>
+        </div>
+        <a href="design2/index.html" class="card-btn">View Vitality <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </article>
+
+    <!-- Design 3: Serenity -->
+    <article class="design-card">
+      <div class="card-preview">
+        <div class="card-preview-bg preview-serenity">
+          <div class="mockup-frame">
+            <div class="mockup-circle"></div>
+            <div class="mockup-lines">
+              <div class="mockup-line"></div>
+              <div class="mockup-line"></div>
+              <div class="mockup-line"></div>
+            </div>
+            <div class="blob-1"></div>
+            <div class="blob-2"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-tag tag-serenity">Design 3</span>
+        <h3 class="card-title">Serenity</h3>
+        <p class="card-desc">Calm, warm, and trust-focused with soft pastels, organic shapes, breathing animations, and a deeply reassuring feel. Inspired by Calm and BetterHelp.</p>
+        <div class="card-features">
+          <span class="card-feature"><i class="fas fa-check"></i> Organic Shapes</span>
+          <span class="card-feature"><i class="fas fa-check"></i> Soft Pastels</span>
+          <span class="card-feature"><i class="fas fa-check"></i> Warm Typography</span>
+          <span class="card-feature"><i class="fas fa-check"></i> 5 Themes</span>
+        </div>
+        <a href="design3/index.html" class="card-btn">View Serenity <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="hub-footer">
+    <div class="contact-row">
+      <span class="contact-item"><i class="fas fa-phone"></i> <a href="tel:7037631749">703-763-1749</a></span>
+      <span class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:info@divinehealthcareservices.com">info@divinehealthcareservices.com</a></span>
+      <span class="contact-item"><i class="fas fa-map-marker-alt"></i> Woodbridge, Virginia</span>
+    </div>
+    <p>&copy; 2026 Divine Healthcare Services. All rights reserved.</p>
+  </footer>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden');
+      }, 400);
+    });
+    // Fallback
+    setTimeout(() => {
+      const p = document.getElementById('preloader');
+      if (p) p.classList.add('hidden');
+    }, 3000);
+  </script>
+</body>
+</html>
